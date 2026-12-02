@@ -21,7 +21,7 @@
   .wrap{max-width:920px;margin:0 auto;padding:0 1rem;}
   header{padding:1.4rem 1rem 0.6rem;text-align:center;color:#F4E6C0;}
   header h1{font-family:'Pirata One',serif;font-weight:400;font-size:clamp(2.1rem,6vw,3.2rem);margin:0;letter-spacing:0.02em;text-shadow:0 3px 0 rgba(0,0,0,0.35);}
-  header p{margin:0.2rem auto 0.8rem;max-width:620px;opacity:0.9;font-size:0.95rem;}
+  header p{margin:0.2rem auto 0.8rem;max-width:600px;opacity:0.9;font-size:0.95rem;}
   .hud{display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:0.8rem;}
   .chip{background:rgba(0,0,0,0.28);border:1px solid rgba(244,230,192,0.35);border-radius:20px;padding:0.3rem 0.85rem;font-weight:700;font-size:0.9rem;color:#F4E6C0;}
   .chip b{color:#FFD76A;}
@@ -36,7 +36,7 @@
   .panel h2{font-family:'Pirata One',serif;font-weight:400;font-size:1.9rem;margin:0.1rem 0 0.5rem;}
   .story{font-style:italic;color:var(--ink-soft);border-left:4px solid var(--gold);padding-left:0.8rem;margin:0 0 1rem;}
   .task{font-size:1.05rem;margin:0 0 1rem;}
-  .row{display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;margin:0.5rem 0;}
+  .row{display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;margin:0.4rem 0;}
   input[type=text],input[type=url]{font-family:inherit;font-size:1.05rem;padding:0.55rem 0.8rem;border:2px solid var(--line);border-radius:8px;background:#FFFBEF;color:var(--ink);min-width:190px;}
   input[type=text]:focus,input[type=url]:focus{outline:3px solid var(--sea-l);}
   button.btn{font-family:inherit;font-weight:800;background:var(--red);color:#fff;border:none;border-radius:8px;padding:0.6rem 1.1rem;font-size:0.98rem;cursor:pointer;}
@@ -69,33 +69,29 @@
   .opt input{margin-top:0.3rem;}
   .qcount{font-weight:800;color:var(--sea);margin-bottom:0.2rem;}
 
-  .r3grid{display:grid;grid-template-columns:1fr;gap:1rem;align-items:start;}
-  @media(min-width:800px){.r3grid{grid-template-columns:1.35fr 0.85fr;}}
-
-  .ggb-card{background:#FFF8E1;border:2px solid var(--gold);border-radius:12px;padding:0.9rem;}
-  .ggb-card h3{margin:0 0 0.35rem;font-size:1.05rem;color:var(--ink);}
-  .ggb-card p{margin:0 0 0.6rem;font-size:0.88rem;color:var(--ink-soft);}
-  .qr-wrap{display:flex;gap:0.8rem;align-items:center;background:#FFFBEF;border:1.5px solid var(--line);border-radius:10px;padding:0.65rem;}
-  .qr-box{background:#fff;padding:6px;border-radius:8px;border:1px solid #d6c496;flex:0 0 auto;}
-  .qr-meta{font-size:0.82rem;min-width:0;word-break:break-all;}
-  .qr-meta a{color:var(--sea);font-weight:700;}
-  .coord-box{background:#FFFBEF;border:2px solid var(--line);border-radius:10px;padding:0.8rem;margin-top:0.75rem;}
-  .coord-box label{display:block;font-weight:800;font-size:0.95rem;margin-bottom:0.35rem;}
-
   svg.map{width:100%;height:auto;display:block;border-radius:10px;border:3px solid var(--paper-d);background:#FFFBEF;touch-action:manipulation;}
   svg.map text{font-family:'Nunito',sans-serif;}
-  .pulse{animation:pulse 1.1s infinite;}
-  @keyframes pulse{0%{opacity:1}50%{opacity:0.25}100%{opacity:1}}
 
-  .consgrid{display:grid;grid-template-columns:1fr;gap:1rem;}
-  @media(min-width:820px){.consgrid{grid-template-columns:230px 1fr;}}
-  ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.4rem;}
-  ol.steps li{padding:0.5rem 0.65rem;border:2px solid var(--line);border-radius:10px;font-size:0.88rem;background:#FFFBEF;display:flex;gap:0.5rem;}
-  ol.steps li .n{font-weight:800;color:var(--ink-soft);min-width:1.2rem;}
-  ol.steps li.cur{border-color:var(--red);background:#FFF1DE;}
-  ol.steps li.done{border-color:#8DC98F;background:#E7F4E5;color:#2B5E2E;}
-  .measure{background:#FFF8E1;border:2px solid var(--gold);border-radius:10px;padding:0.6rem 0.9rem;margin-top:0.8rem;font-size:0.93rem;}
-  .measure b{color:var(--red);}
+  /* Raum 4: Partner-Layout (GeoGebra-Anleitung + QR + Koordinateneingabe) */
+  .r4grid{display:grid;grid-template-columns:1fr;gap:1.1rem;align-items:start;}
+  @media(min-width:820px){.r4grid{grid-template-columns:1.25fr 0.95fr;}}
+  ol.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0.5rem;}
+  ol.steps li{padding:0.6rem 0.75rem;border:2px solid var(--line);border-radius:10px;font-size:0.93rem;background:#FFFBEF;display:flex;gap:0.6rem;align-items:flex-start;cursor:pointer;transition:border-color .15s,background .15s;}
+  ol.steps li:hover{border-color:var(--sea);}
+  ol.steps li .n{font-weight:800;color:var(--red);min-width:1.4rem;height:1.4rem;border-radius:50%;background:#F7E5B8;display:inline-flex;align-items:center;justify-content:center;font-size:0.82rem;margin-top:0.1rem;}
+  ol.steps li.checked{border-color:#8DC98F;background:#E7F4E5;color:#234E26;}
+  ol.steps li.checked .n{background:#8DC98F;color:#fff;}
+  .step-hint{font-size:0.8rem;color:var(--ink-soft);margin-top:0.35rem;}
+
+  .ggb-panel{background:#FFF8E1;border:2px solid var(--gold);border-radius:12px;padding:1rem;display:flex;flex-direction:column;gap:0.85rem;}
+  .ggb-panel h3{margin:0;font-size:1.1rem;color:var(--ink);}
+  .qr-card{display:flex;gap:0.85rem;align-items:center;background:#FFFBEF;border:2px solid var(--line);border-radius:10px;padding:0.7rem;}
+  .qr-box{background:#fff;padding:6px;border-radius:8px;border:1px solid #d6c496;flex:0 0 auto;line-height:0;}
+  .qr-info{font-size:0.84rem;min-width:0;word-break:break-word;}
+  .qr-info a{color:var(--sea);font-weight:700;text-decoration:underline;}
+  .treasure-lock{background:#FFFBEF;border:2px solid var(--line);border-radius:10px;padding:0.85rem;}
+  .treasure-lock label{display:block;font-weight:800;font-size:0.96rem;margin-bottom:0.3rem;}
+
   .locked-box{text-align:center;padding:1.5rem 0.5rem;}
   .locked-box .big{font-size:3.2rem;}
   .win{text-align:center;}
@@ -127,14 +123,18 @@ const TIERS = ['💡 Denkanstoß','🧭 Genauer','🔦 Fast-Lösung'];
 const $ = (s,r=document) => r.querySelector(s);
 const main = $('#main');
 
+const GGB_URL = 'https://www.geogebra.org/classic/c95d49ub';
+const TARGET_COORDS = [4, 1];
+
 const S = {
   room:1, keys:[false,false,false], hints:0, hintShown:{}, start:Date.now(), elapsed:0, timer:null, won:false,
-  ggbUrl:'https://www.geogebra.org/classic',
-  ggbEditOpen:false,
-  r1:{solved:false},
-  r2:{idx:0, solved:false, sel:null},
-  r3:{idx:0, solved:false, ghost:null, found:false, coordInput:''},
-  cons:null
+  r1:{solved:false}, r2:{idx:0, solved:false, sel:null}, r3:{idx:0, solved:false, ghost:null},
+  r4:{
+    checked:[false,false,false,false,false,false],
+    coordInput:'',
+    msg:'',
+    msgCls:''
+  }
 };
 
 /* ---------- HUD ---------- */
@@ -176,12 +176,12 @@ function bindHints(root,key,hints,onChange){
 function showMsg(el,cls,text){ el.className='msg show '+cls; el.textContent=text; if(cls==='bad'){ void el.offsetWidth; } }
 function giveKey(i){ S.keys[i]=true; updateHud(); }
 
-/* ---------- Einfacher QR-Code als SVG (Version 2 / 25x25, Mode Byte) ---------- */
-function makeQrSvg(text, size=112){
-  const payload = String(text || 'https://www.geogebra.org/classic').slice(0, 32);
+/* ---------- QR-Code Generator (SVG) ---------- */
+function makeQrSvg(text, size=120){
+  // Version 3 (29x29) supports up to 53 bytes in Mode Byte, Level L (enough for 40-char GeoGebra URL)
+  const payload = String(text);
   const bytes = Array.from(new TextEncoder().encode(payload));
-  // 25x25 Matrix initialisieren
-  const N = 25;
+  const N = 29;
   const grid = Array.from({length:N}, ()=>Array(N).fill(null));
   const reserved = Array.from({length:N}, ()=>Array(N).fill(false));
 
@@ -202,32 +202,64 @@ function makeQrSvg(text, size=112){
   drawFinder(0,N-7);
   drawFinder(N-7,0);
 
-  // Timing patterns
   for(let i=8;i<N-8;i++){
     grid[6][i] = (i%2===0); reserved[6][i] = true;
     grid[i][6] = (i%2===0); reserved[i][6] = true;
   }
-  // Alignment pattern bei (18,18)
+  // Alignment pattern for V3 is at (22, 22)
   for(let r=-2;r<=2;r++){
     for(let c=-2;c<=2;c++){
-      const rr=18+r, cc=18+c;
-      const v = Math.max(Math.abs(r),Math.abs(c))!==1;
-      grid[rr][cc] = v; reserved[rr][cc] = true;
+      const rr=22+r, cc=22+c;
+      grid[rr][cc] = Math.max(Math.abs(r),Math.abs(c))!==1;
+      reserved[rr][cc] = true;
     }
   }
-  // Dark module
-  grid[17][8] = true; reserved[17][8] = true;
+  grid[N-8][8] = true; reserved[N-8][8] = true;
 
-  // Format-Bits reservieren
-  for(let i=0;i<9;i++){
-    if(i<N){ reserved[8][i]=true; reserved[i][8]=true; }
+  for(let i=0;i<9;i++){ if(i<N){ reserved[8][i]=true; reserved[i][8]=true; } }
+  for(let i=0;i<8;i++){ reserved[8][N-1-i]=true; reserved[N-1-i][8]=true; }
+
+  // Reed-Solomon Error Correction for V3-L (55 data codewords, 15 EC codewords)
+  const GF_EXP = new Uint8Array(512);
+  const GF_LOG = new Uint8Array(256);
+  let x = 1;
+  for(let i=0;i<255;i++){
+    GF_EXP[i] = x;
+    GF_LOG[x] = i;
+    x <<= 1;
+    if(x & 0x100) x ^= 0x11d;
   }
-  for(let i=0;i<8;i++){
-    reserved[8][N-1-i]=true;
-    reserved[N-1-i][8]=true;
+  for(let i=255;i<512;i++) GF_EXP[i] = GF_EXP[i-255];
+  const gfMul = (a,b) => (a===0||b===0) ? 0 : GF_EXP[GF_LOG[a]+GF_LOG[b]];
+
+  function rsGeneratorPoly(nsym){
+    let g = [1];
+    for(let i=0;i<nsym;i++){
+      const next = new Array(g.length+1).fill(0);
+      const factor = GF_EXP[i];
+      for(let j=0;j<g.length;j++){
+        next[j] ^= g[j];
+        next[j+1] ^= gfMul(g[j], factor);
+      }
+      g = next;
+    }
+    return g;
   }
 
-  // Datenbits (Byte-Modus + Terminator + Auffüllung)
+  function rsEncode(data, nsym){
+    const gen = rsGeneratorPoly(nsym);
+    const res = data.concat(new Array(nsym).fill(0));
+    for(let i=0;i<data.length;i++){
+      const coef = res[i];
+      if(coef!==0){
+        for(let j=1;j<gen.length;j++){
+          res[i+j] ^= gfMul(gen[j], coef);
+        }
+      }
+    }
+    return res.slice(data.length);
+  }
+
   const bits = [];
   const pushBits = (val, len) => { for(let i=len-1;i>=0;i--) bits.push((val>>i)&1); };
   pushBits(0b0100, 4);
@@ -235,16 +267,26 @@ function makeQrSvg(text, size=112){
   bytes.forEach(b=>pushBits(b, 8));
   pushBits(0, 4);
   while(bits.length % 8 !== 0) bits.push(0);
+  const dataCodewords = [];
+  for(let i=0;i<bits.length;i+=8){
+    let byte = 0;
+    for(let j=0;j<8;j++) byte = (byte<<1) | bits[i+j];
+    dataCodewords.push(byte);
+  }
   const pads = [0xEC, 0x11];
   let pi = 0;
-  while(bits.length < 272){
-    pushBits(pads[pi%2], 8);
-    pi++;
-  }
+  while(dataCodewords.length < 55){ dataCodewords.push(pads[pi%2]); pi++; }
+  const ecCodewords = rsEncode(dataCodewords, 15);
+  const allCodewords = dataCodewords.concat(ecCodewords);
 
-  // Zickzack-Platzierung von unten rechts nach oben links
-  let bitIdx = 0;
-  let dir = -1;
+  const allBits = [];
+  allCodewords.forEach(cw => pushBits.call({push:b=>allBits.push(b)}, cw, 8));
+  // Better push to allBits:
+  const stream = [];
+  allCodewords.forEach(cw => { for(let i=7;i>=0;i--) stream.push((cw>>i)&1); });
+  for(let i=0;i<7;i++) stream.push(0); // 7 remainder bits for V3
+
+  let bitIdx = 0, dir = -1;
   for(let col=N-1; col>=1; col-=2){
     if(col===6) col=5;
     for(let count=0; count<N; count++){
@@ -252,18 +294,19 @@ function makeQrSvg(text, size=112){
       for(let dc=0; dc<2; dc++){
         const c = col - dc;
         if(reserved[row][c]) continue;
-        const rawBit = bits[bitIdx % bits.length] ^ ((row + c) % 2 === 0 ? 1 : 0);
-        grid[row][c] = Boolean(rawBit);
+        const b = bitIdx < stream.length ? stream[bitIdx] : 0;
+        // Mask 0: (row + col) % 2 === 0
+        grid[row][c] = Boolean(b ^ ((row + c) % 2 === 0 ? 1 : 0));
         bitIdx++;
       }
     }
     dir *= -1;
   }
 
-  // Einfaches Format-Muster (Maske 0, Level L)
+  // Format bits for Level L (01), Mask 0 (000) -> 111011111000100
   const fmtBits = [1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
   const hCoords = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
-  const vCoords = [[24,8],[23,8],[22,8],[21,8],[20,8],[19,8],[18,8],[8,17],[8,18],[8,19],[8,20],[8,21],[8,22],[8,23],[8,24]];
+  const vCoords = [[N-1,8],[N-2,8],[N-3,8],[N-4,8],[N-5,8],[N-6,8],[N-7,8],[8,N-8],[8,N-7],[8,N-6],[8,N-5],[8,N-4],[8,N-3],[8,N-2],[8,N-1]];
   fmtBits.forEach((b,i)=>{
     const [hr,hc]=hCoords[i]; grid[hr][hc]=Boolean(b);
     const [vr,vc]=vCoords[i]; grid[vr][vc]=Boolean(b);
@@ -275,7 +318,7 @@ function makeQrSvg(text, size=112){
       if(grid[r][c]) rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#1E1810"/>`;
     }
   }
-  return `<svg width="${size}" height="${size}" viewBox="-1 -1 ${N+2} ${N+2}" shape-rendering="crispEdges" role="img" aria-label="QR-Code für GeoGebra"><rect x="-1" y="-1" width="${N+2}" height="${N+2}" fill="#FFFFFF"/>${rects}</svg>`;
+  return `<svg width="${size}" height="${size}" viewBox="-2 -2 ${N+4} ${N+4}" shape-rendering="crispEdges" role="img" aria-label="QR-Code zur GeoGebra-Datei"><rect x="-2" y="-2" width="${N+4}" height="${N+4}" fill="#FFFFFF"/>${rects}</svg>`;
 }
 
 /* ======================= RAUM 1: Spiegelschrift ======================= */
@@ -369,28 +412,16 @@ function room2(){
   });
 }
 
-/* ======================= RAUM 3: Gitter-Insel + GeoGebra-Partner ======================= */
+/* ======================= RAUM 3: Gitter-Insel ======================= */
 const GT = [
-  { axis:{type:'v',x:5,label:'x = 5'}, P:[2,6], ans:[8,6],
-    story:'Die erste Brücke liegt an der senkrechten Achse x = 5.',
-    hints:['Zähle, wie viele Kästchen P von der Achse entfernt ist.','P ist 3 Kästchen links von der Achse. Das Bild ist 3 Kästchen rechts – auf gleicher Höhe.','Das Bild hat dieselbe y-Koordinate wie P, nur auf der anderen Seite der Achse: P*(8|6).'] },
-  { axis:{type:'h',y:3,label:'y = 3'}, P:[7,5], ans:[7,1],
-    story:'Die zweite Brücke liegt an der waagrechten Achse y = 3.',
-    hints:['Jetzt wird nach oben und unten gespiegelt. Wie weit ist P von der Achse entfernt?','P liegt 2 Kästchen über der Achse. Das Bild liegt 2 Kästchen darunter.','Die x-Koordinate bleibt gleich, die y-Koordinate wird 3 − 2 = 1: P*(7|1).'] },
-  { axis:{type:'d',label:'y = x'}, P:[2,7], ans:[7,2],
-    story:'Die dritte Brücke ist ein schräger Balken durch (0|0) und (8|8).',
-    hints:['Die Verbindung von P zum Bildpunkt steht senkrecht auf der Achse – hier also quer über die Kästchen-Diagonalen.','Geh von P(2|7) immer einen Schritt nach rechts und einen nach unten, bis du die Achse erreichst. Dann gehst du genauso weit weiter.','Wer es schnell mag: Bei der Spiegelung an dieser Achse werden x- und y-Koordinate vertauscht: P*(7|2).'] }
+  { axis:{type:'v',x:5}, P:[2,6], ans:[8,6], story:'Die erste Brücke liegt an der senkrechten Achse x = 5.',
+    hints:['Zähle, wie viele Kästchen P von der Achse entfernt ist.','P ist 3 Kästchen links von der Achse. Das Bild ist 3 Kästchen rechts – auf gleicher Höhe.','Das Bild hat dieselbe y-Koordinate wie P, nur auf der anderen Seite der Achse.'] },
+  { axis:{type:'h',y:3}, P:[7,5], ans:[7,1], story:'Die zweite Brücke liegt an der waagrechten Achse y = 3.',
+    hints:['Jetzt wird nach oben und unten gespiegelt. Wie weit ist P von der Achse entfernt?','P liegt 2 Kästchen über der Achse. Das Bild liegt 2 Kästchen darunter.','Die x-Koordinate bleibt gleich, die y-Koordinate wird 3 − 2 = 1.'] },
+  { axis:{type:'d'}, P:[2,7], ans:[7,2], story:'Die dritte Brücke ist ein schräger Balken durch (0|0) und (8|8).',
+    hints:['Die Verbindung von P zum Bildpunkt steht senkrecht auf der Achse – hier also quer über die Kästchen-Diagonalen.','Geh von P(2|7) immer einen Schritt nach rechts und einen nach unten, bis du die Achse erreichst. Dann gehst du genauso weit weiter.','Wer es schnell mag: Bei der Spiegelung an dieser Achse werden x- und y-Koordinate vertauscht.'] }
 ];
 const gX = x => 40+x*40, gY = y => 340-y*40;
-
-function parseCoords(raw){
-  const cleaned = raw.replace(/[()\[\]]/g,'').trim();
-  const parts = cleaned.split(/[|;,/]+/).map(s=>s.trim()).filter(Boolean);
-  if(parts.length!==2) return null;
-  const x = Number(parts[0].replace(',','.')), y = Number(parts[1].replace(',','.'));
-  if(!Number.isFinite(x) || !Number.isFinite(y)) return null;
-  return [x,y];
-}
 
 function gridSvg(t){
   let s = `<svg class="map" id="gridsvg" viewBox="0 0 480 380" role="img" aria-label="Koordinatengitter">`;
@@ -409,38 +440,12 @@ function gridSvg(t){
   return s;
 }
 
-function ggbCardHtml(t){
-  return `<div class="ggb-card">
-    <h3>📱 Partner-Check in GeoGebra</h3>
-    <p>Partner A spiegelt <b>P(${t.P[0]}|${t.P[1]})</b> an <b>${t.axis.label}</b> in GeoGebra (<i>Werkzeug „Spiegelung an Gerade“</i>: erst Punkt, dann Achse antippen) und nennt die Koordinaten. Partner B trägt sie rechts ein.</p>
-    <div class="qr-wrap">
-      <div class="qr-box" id="qrBox">${makeQrSvg(S.ggbUrl, 108)}</div>
-      <div class="qr-meta">
-        <div><b>GeoGebra-Link:</b></div>
-        <a href="${S.ggbUrl.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">${S.ggbUrl}</a>
-        <div style="margin-top:0.4rem"><button class="ghost" id="toggleGgb" style="padding:0.25rem 0.55rem;font-size:0.78rem">QR-Link anpassen</button></div>
-      </div>
-    </div>
-    ${S.ggbEditOpen ? `<div class="row" style="margin-top:0.5rem">
-      <input type="url" id="ggbUrlInput" value="${S.ggbUrl.replace(/"/g,'&quot;')}" placeholder="https://www.geogebra.org/m/..." style="min-width:140px;flex:1;font-size:0.9rem;padding:0.4rem 0.6rem">
-      <button class="btn" id="saveGgbUrl" style="padding:0.4rem 0.75rem;font-size:0.85rem">Übernehmen</button>
-    </div>` : ''}
-    <div class="coord-box">
-      <label for="coordAns">Koordinaten des Spiegelpunkts P*:</label>
-      <div class="row" style="margin:0.2rem 0 0">
-        <input type="text" id="coordAns" autocomplete="off" value="${S.r3.coordInput.replace(/"/g,'&quot;')}" placeholder="z. B. (8|6)" style="min-width:130px;flex:1">
-        <button class="btn" id="coordChk">Prüfen</button>
-      </div>
-    </div>
-  </div>`;
-}
-
 function room3(){
   const st = S.r3;
   if(st.solved){
     main.innerHTML = `<div class="panel"><div class="kicker">Raum 3 · Die Gitter-Insel</div><h2>Drei Brücken</h2>
-      <div class="msg show ok">Alle drei Bildpunkte und Koordinaten gefunden! Schlüssel 3 gesichert. 🗝️</div>
-      <p>Merke: Spiegelpunkte haben von der Achse immer denselben Abstand wie ihre Urpunkte, nur auf der anderen Seite – und in GeoGebra lässt sich das Ergebnis sofort kontrollieren.</p>
+      <div class="msg show ok">Alle drei Bildpunkte gefunden! Schlüssel 3 gesichert. 🗝️</div>
+      <p>Merke: Spiegelpunkte haben von der Achse immer denselben Abstand wie ihre Urpunkte, nur auf der anderen Seite.</p>
       <div class="row">${S.keys.every(Boolean)?`<button class="btn" id="go">Weiter zu Raum 4 →</button>`:''}</div></div>`;
     const g=$('#go'); if(g) g.addEventListener('click',()=>{S.room=4;render();});
     return;
@@ -448,66 +453,13 @@ function room3(){
   const t = GT[st.idx];
   main.innerHTML = `<div class="panel">
     <div class="kicker">Raum 3 · Die Gitter-Insel</div><h2>Drei Brücken</h2>
-    <p class="story">${t.story} Spiegelt P an der roten Achse: Klickt den Punkt im Gitter an <b>und</b> tragt die Koordinaten von P* ein.</p>
+    <p class="story">${t.story} Spiegle den Punkt P an der roten Achse: Klicke auf den Gitterpunkt, an dem der Bildpunkt P* liegt.</p>
     <div class="qcount">Brücke ${st.idx+1} von ${GT.length}</div>
-    <div class="r3grid">
-      <div id="gridbox">${gridSvg(t)}</div>
-      <div id="ggbArea">${ggbCardHtml(t)}</div>
-    </div>
+    <div id="gridbox">${gridSvg(t)}</div>
     ${hintHtml('r3_'+st.idx,t.hints)}<div class="msg" id="msg"></div></div>`;
-
   bindHints(main,'r3_'+st.idx,t.hints);
   const msg = $('#msg'), box = $('#gridbox');
   let locked = false;
-
-  function completeBridge(){
-    if(locked) return;
-    locked = true;
-    st.found = true;
-    st.ghost = null;
-    st.coordInput = '';
-    box.innerHTML = gridSvg(t);
-    showMsg(msg,'ok',`Stark! P* liegt bei (${t.ans[0]}|${t.ans[1]}).`);
-    setTimeout(()=>{
-      st.found=false; st.idx++;
-      if(st.idx>=GT.length){ st.solved=true; giveKey(2); }
-      render();
-    },1400);
-  }
-
-  function bindGgbControls(){
-    const tgl = $('#toggleGgb');
-    if(tgl) tgl.addEventListener('click',()=>{ S.ggbEditOpen = !S.ggbEditOpen; render(); });
-    const saveBtn = $('#saveGgbUrl');
-    if(saveBtn) saveBtn.addEventListener('click',()=>{
-      const val = ($('#ggbUrlInput')?.value || '').trim();
-      if(val) S.ggbUrl = val;
-      S.ggbEditOpen = false;
-      render();
-    });
-    const inp = $('#coordAns'), cbtn = $('#coordChk');
-    if(inp) inp.addEventListener('input', e => { st.coordInput = e.target.value; });
-    function checkCoord(){
-      if(locked || !inp) return;
-      const parsed = parseCoords(inp.value);
-      if(!parsed){
-        showMsg(msg,'bad','Bitte gib zwei Zahlen für x und y ein, z. B. (8|6) oder 8|6.');
-        return;
-      }
-      const [px,py] = parsed;
-      if(px===t.ans[0] && py===t.ans[1]){
-        completeBridge();
-      } else {
-        if(px>=0 && px<=10 && py>=0 && py<=8) st.ghost = [px,py];
-        box.innerHTML = gridSvg(t);
-        showMsg(msg,'bad', (px===t.P[0] && py===t.P[1]) ? 'Das sind die Koordinaten von P selbst.' : `(${px}|${py}) stimmt noch nicht. Vergleicht Abstand und Richtung zur Achse ${t.axis.label}.`);
-      }
-    }
-    if(cbtn) cbtn.addEventListener('click', checkCoord);
-    if(inp) inp.addEventListener('keydown', e => { if(e.key==='Enter') checkCoord(); });
-  }
-  bindGgbControls();
-
   box.addEventListener('click',e=>{
     if(locked) return;
     const svg = $('#gridsvg'); const r = svg.getBoundingClientRect();
@@ -515,9 +467,14 @@ function room3(){
     const x = Math.round((sx-40)/40), y = Math.round((340-sy)/40);
     if(x<0||x>10||y<0||y>8) return;
     if(x===t.ans[0] && y===t.ans[1]){
-      st.coordInput = `(${x}|${y})`;
-      const inp = $('#coordAns'); if(inp) inp.value = st.coordInput;
-      completeBridge();
+      locked = true; st.found = true; st.ghost = null;
+      box.innerHTML = gridSvg(t);
+      showMsg(msg,'ok',`Richtig! P* liegt bei (${x}|${y}).`);
+      setTimeout(()=>{
+        st.found=false; st.idx++;
+        if(st.idx>=GT.length){ st.solved=true; giveKey(2); }
+        render();
+      },1400);
     } else {
       st.ghost = [x,y];
       box.innerHTML = gridSvg(t);
@@ -526,96 +483,29 @@ function room3(){
   });
 }
 
-/* ======================= RAUM 4: Die Karte (Konstruktion) ======================= */
-const VBW = 640, VBH = 440;
-const O = {x:0,y:350}, D = {x:Math.cos(Math.PI/6), y:-0.5}, N = {x:0.5, y:Math.cos(Math.PI/6)};
-const P = {x:190,y:140};
-function reflect(pt){ const d=(pt.x-O.x)*N.x+(pt.y-O.y)*N.y; return {x:pt.x-2*d*N.x, y:pt.y-2*d*N.y}; }
-function distLine(pt){ return Math.abs((pt.x-O.x)*N.x+(pt.y-O.y)*N.y); }
-function proj(pt){ const t=(pt.x-O.x)*D.x+(pt.y-O.y)*D.y; return {x:O.x+t*D.x, y:O.y+t*D.y}; }
-const PS = reflect(P);
-const near = (a,b,r) => Math.hypot(a.x-b.x,a.y-b.y) <= r;
-const onLine = t => ({x:O.x+t*D.x, y:O.y+t*D.y});
-
-const CSTEPS = [
-  'Setze zwei Punkte A und B auf die Gerade a (klicke auf den Fluss).',
-  'Zirkel: Zeichne einen Kreis um A, der durch P geht (erst A anklicken, dann P).',
-  'Zirkel: Zeichne einen Kreis um B, der durch P geht (erst B anklicken, dann P).',
-  'Markiere den zweiten Schnittpunkt der beiden Kreise (nicht P). Er heißt P*.',
-  'Verbinde P und P* mit einer Strecke (erst P, dann P* anklicken).',
-  'Kontrolle: Was stellst du fest?'
+/* ======================= RAUM 4: Schatz heben mit GeoGebra (Partnerarbeit) ======================= */
+const R4_STEPS = [
+  '<b>Partner 2:</b> Scanne den QR-Code auf dem zweiten iPad und öffne die GeoGebra-Datei (dort sind die Spiegelachse <i>a</i> und die Palme <i>P</i> schon eingezeichnet).',
+  'Wähle in GeoGebra das Werkzeug <b>„Punkt“</b> und setze zwei Punkte <b>A</b> und <b>B</b> direkt auf die Spiegelachse <i>a</i> (nicht zu nah beieinander).',
+  'Wähle das Werkzeug <b>„Kreis mit Mittelpunkt durch Punkt“</b>: Klicke zuerst auf <b>A</b> und dann auf <b>P</b>.',
+  'Zeichne genauso den zweiten Kreis: Klicke zuerst auf <b>B</b> und dann auf <b>P</b>.',
+  'Wähle das Werkzeug <b>„Schneide“</b> und tippe auf den <b>zweiten Schnittpunkt</b> der beiden Kreise (auf der anderen Seite von <i>a</i>). Benenne ihn in <b>P*</b> um.',
+  'Verbinde <b>P</b> und <b>P*</b> mit einer <b>Strecke</b> und lies im Algebra-Fenster die <b>Koordinaten von P*</b> ab!'
 ];
-const CHINTS = [
-  ['Die Punkte A und B dürfen frei auf a liegen, sie sollen nur nicht zu nah beieinander sein.','Klicke zum Beispiel einmal links unten und einmal rechts oben auf den Fluss.','Wähle A weit links unten und B weit rechts oben auf der Geraden, mit mindestens 3 cm Abstand.'],
-  ['Beim Zirkel stichst du in den Mittelpunkt ein. Wo soll der Mittelpunkt liegen?','Mittelpunkt ist A, der Kreis geht durch P. Der Radius ist also die Strecke [AP].','Klicke zuerst auf A (blinkt) und dann auf P (blinkt).'],
-  ['Genau wie beim ersten Kreis, nur mit einem anderen Mittelpunkt.','Mittelpunkt ist B, der Kreis geht wieder durch P.','Klicke zuerst auf B (blinkt) und dann auf P (blinkt).'],
-  ['Zwei Kreise schneiden sich in zwei Punkten. Einer davon ist P.','Der zweite Schnittpunkt liegt auf der anderen Seite des Flusses.','Klicke auf die blinkende Stelle.'],
-  ['Wie verbindet man zwei Punkte? Mit einer Strecke.','Klicke P und dann P* an.','Klicke zuerst auf P und dann auf die blinkende Stelle P*.'],
-  ['Miss mit dem Geodreieck (gedanklich) oder lies die Messwerte unter der Karte.','Vergleiche die Abstände von P und P* zur Geraden a und achte auf den Winkel.','a halbiert [PP*] und steht senkrecht darauf.']
+
+const R4_HINTS = [
+  'In GeoGebra findest du die Werkzeuge oben in der Symbolleiste (oder unter dem Kreis-/Punkt-Symbol). Achte darauf, dass A und B wirklich auf der Geraden a einrasten.',
+  'Der zweite Schnittpunkt der beiden Kreise liegt auf der gegenüberliegenden Seite des Flusses a – genau so weit von a entfernt wie P.',
+  'Lies die Koordinaten von P* im Algebra-Fenster von GeoGebra ab und trage sie rechts ein, z.B. (2|5).'
 ];
-const CQ = {
-  q:'Die Gerade a und die Strecke [PP*]: Was stellst du fest?',
-  opts:[['a steht senkrecht auf [PP*] und halbiert die Strecke – a ist die Mittelsenkrechte von [PP*].',true],['a ist parallel zu [PP*].',false],['a halbiert [PP*], steht aber schief darauf.',false],['a und [PP*] haben keinen gemeinsamen Punkt.',false]]
-};
-CQ.order = shuffle(CQ.opts);
 
-function consInit(){ return {step:0,A:null,B:null,cA:false,cB:false,Pstar:false,seg:false,tmpCenter:false,tmpSeg:null,mouse:null,msg:'',msgCls:'',sel:null,done:false,history:[]}; }
-S.cons = consInit();
-const SNAPKEYS = ['step','A','B','cA','cB','Pstar','seg','tmpCenter','tmpSeg'];
-function snap(){ const c=S.cons; const o={}; SNAPKEYS.forEach(k=>o[k]=c[k]); c.history.push(JSON.stringify(o)); }
-function undo(){ const c=S.cons; if(c.done) return; const h=c.history.pop(); if(!h) return; Object.assign(c,JSON.parse(h)); c.msg=''; refreshCons(); }
-function setMsg(cls,txt){ S.cons.msg=txt; S.cons.msgCls=cls; }
-
-function pulseRing(pt,r){ return `<circle class="pulse" cx="${pt.x}" cy="${pt.y}" r="${r}" fill="none" stroke="#B3261E" stroke-width="4"/>`; }
-function dot(pt,label,col,dx,dy){ return `<circle cx="${pt.x}" cy="${pt.y}" r="6" fill="${col}"/><text x="${pt.x+dx}" y="${pt.y+dy}" font-size="20" font-weight="800" fill="${col}">${label}</text>`; }
-
-function consSvg(){
-  const c = S.cons, h3 = (S.hintShown['c'+c.step]||0) >= 3;
-  const L = onLine(-100), R = onLine(900);
-  let s = `<svg class="map" id="cons" viewBox="0 0 ${VBW} ${VBH}" role="img" aria-label="Schatzkarte mit Fluss a und Palme P">`;
-  s += `<rect x="-300" y="-300" width="1300" height="1300" fill="#F0DDA6"/>`;
-  s += `<polygon points="${L.x},${L.y} ${R.x},${R.y} 900,-300 -300,-300 -300,${L.y}" fill="#CFE3A8"/>`;
-  s += `<line x1="${L.x}" y1="${L.y}" x2="${R.x}" y2="${R.y}" stroke="#7CC3CF" stroke-width="26" opacity="0.9"/>`;
-  s += `<line x1="${L.x}" y1="${L.y}" x2="${R.x}" y2="${R.y}" stroke="#2B2216" stroke-width="2.5"/>`;
-  const lab = onLine(40); s += `<text x="${lab.x-6}" y="${lab.y+36}" font-size="22" font-weight="800" fill="#2B2216">a</text>`;
-  s += `<text x="20" y="${VBH-14}" font-size="13" fill="#6B5434">1 cm = 40 Einheiten</text>`;
-  if(c.cA && c.A){ s += `<circle cx="${c.A.x}" cy="${c.A.y}" r="${Math.hypot(P.x-c.A.x,P.y-c.A.y)}" fill="none" stroke="#1F6F78" stroke-width="2.4"/>`; }
-  if(c.cB && c.B){ s += `<circle cx="${c.B.x}" cy="${c.B.y}" r="${Math.hypot(P.x-c.B.x,P.y-c.B.y)}" fill="none" stroke="#7B3FA0" stroke-width="2.4"/>`; }
-  if(c.tmpCenter && c.mouse){
-    const ctr = c.step===1 ? c.A : c.B;
-    if(ctr) s += `<circle cx="${ctr.x}" cy="${ctr.y}" r="${Math.hypot(c.mouse.x-ctr.x,c.mouse.y-ctr.y)}" fill="none" stroke="#999" stroke-width="1.6" stroke-dasharray="5 4"/>`;
-  }
-  if(c.seg){ s += `<line x1="${P.x}" y1="${P.y}" x2="${PS.x}" y2="${PS.y}" stroke="#B3261E" stroke-width="3"/>`;
-    const M = {x:(P.x+PS.x)/2, y:(P.y+PS.y)/2};
-    const u = {x:(PS.x-P.x)/Math.hypot(PS.x-P.x,PS.y-P.y), y:(PS.y-P.y)/Math.hypot(PS.x-P.x,PS.y-P.y)};
-    const k=14; s += `<polyline points="${M.x+D.x*k},${M.y+D.y*k} ${M.x+D.x*k+u.x*k},${M.y+D.y*k+u.y*k} ${M.x+u.x*k},${M.y+u.y*k}" fill="none" stroke="#B3261E" stroke-width="2"/>`;
-    s += `<circle cx="${M.x}" cy="${M.y}" r="3.5" fill="#B3261E"/>`; }
-  s += `<text x="${P.x-34}" y="${P.y-12}" font-size="34">🌴</text>` + dot(P,'P','#123E45',10,-10);
-  if(c.A) s += dot(c.A,'A','#2B2216',-22,-12);
-  if(c.B) s += dot(c.B,'B','#2B2216',-22,-12);
-  if(c.Pstar) s += dot(PS,'P*','#B3261E',10,22);
-  if(c.done) s += `<text x="${PS.x-18}" y="${PS.y-16}" font-size="38">💰</text>`;
-  if(h3 && !c.done){
-    if(c.step===0){ s += pulseRing(onLine(110),18)+pulseRing(onLine(560),18); }
-    if(c.step===1){ s += c.tmpCenter ? pulseRing(P,18) : pulseRing(c.A,18); }
-    if(c.step===2){ s += c.tmpCenter ? pulseRing(P,18) : pulseRing(c.B,18); }
-    if(c.step===3){ s += pulseRing(PS,22); }
-    if(c.step===4){ s += c.tmpSeg==='P' ? pulseRing(PS,18) : (c.tmpSeg==='S' ? pulseRing(P,18) : pulseRing(P,18)+pulseRing(PS,18)); }
-  }
-  if(c.tmpCenter){ const ctr = c.step===1?c.A:c.B; if(ctr) s += `<circle cx="${ctr.x}" cy="${ctr.y}" r="13" fill="none" stroke="#B3261E" stroke-width="2.5"/>`; }
-  if(c.tmpSeg){ const q = c.tmpSeg==='P'?P:PS; s += `<circle cx="${q.x}" cy="${q.y}" r="13" fill="none" stroke="#B3261E" stroke-width="2.5"/>`; }
-  s += `</svg>`;
-  return s;
-}
-
-function stepsHtml(){
-  const c = S.cons;
-  return `<ol class="steps">${CSTEPS.map((t,i)=>`<li class="${i<c.step?'done':(i===c.step&&!c.done?'cur':'')}"><span class="n">${i<c.step||c.done?'✓':(i+1)}</span><span>${t}</span></li>`).join('')}</ol>`;
-}
-
-function measureHtml(){
-  const d1=(distLine(P)/40).toFixed(1).replace('.',','), d2=(distLine(PS)/40).toFixed(1).replace('.',',');
-  return `<div class="measure"><b>Messwerte:</b> Abstand von P zu a ≈ ${d1} cm · Abstand von P* zu a ≈ ${d2} cm · Der Winkel zwischen [PP*] und a beträgt <b>90°</b>. Der Schnittpunkt halbiert [PP*].</div>`;
+function parseCoords(raw){
+  const cleaned = raw.replace(/[()\[\]]/g,'').trim();
+  const parts = cleaned.split(/[|;,/]+/).map(s=>s.trim()).filter(Boolean);
+  if(parts.length!==2) return null;
+  const x = Number(parts[0].replace(',','.')), y = Number(parts[1].replace(',','.'));
+  if(!Number.isFinite(x) || !Number.isFinite(y)) return null;
+  return [x,y];
 }
 
 function room4(){
@@ -624,100 +514,78 @@ function room4(){
       <p>Sammelt zuerst alle drei Schlüssel aus den Räumen 1 bis 3. Aktuell: ${S.keys.map(k=>k?'🗝️':'🔒').join(' ')}</p></div>`;
     return;
   }
-  const c = S.cons;
+  const c = S.r4;
   main.innerHTML = `<div class="panel">
-    <div class="kicker">Raum 4 · Die Schatzkarte</div><h2>Konstruiere den Spiegelpunkt</h2>
-    <p class="story">Rotbart schrieb: „Der Schatz liegt auf der anderen Seite des Flusses a, genauso weit vom Ufer entfernt wie die Palme P – und genau gegenüber.“ Mit Zirkel und etwas Köpfchen findet ihr die Stelle P*, ohne zu messen.</p>
-    <div class="consgrid">
-      <div id="stepsBox"></div>
+    <div class="kicker">Raum 4 · Schatzbergung im Team</div>
+    <h2>Konstruiere den Spiegelpunkt in GeoGebra</h2>
+    <p class="story">Rotbart schrieb: „Der Schatz liegt auf der anderen Seite des Flusses a, genauso weit vom Ufer entfernt wie die Palme P – und genau gegenüber.“ Teilt euch auf: <b>iPad 1</b> gibt die Bauanleitung vor, <b>iPad 2</b> konstruiert in GeoGebra und liest die Schatz-Koordinaten ab!</p>
+    <div class="r4grid">
       <div>
-        <div id="svgBox"></div>
-        <div class="msg" id="consMsg"></div>
-        <div id="measureBox"></div>
-        <div id="quizBox"></div>
-        <div class="row"><button class="ghost" id="undo">↶ Rückgängig</button><button class="ghost" id="reset">Neu beginnen</button></div>
-        <div id="hintBox"></div>
+        <ol class="steps" id="r4Steps">
+          ${R4_STEPS.map((t,i)=>`<li class="${c.checked[i]?'checked':''}" data-i="${i}"><span class="n">${c.checked[i]?'✓':(i+1)}</span><span>${t}</span></li>`).join('')}
+        </ol>
+        <div class="step-hint">💡 Tipp: Tippt erledigte Schritte in der Liste an, um sie abzuhaken.</div>
+        ${hintHtml('r4', R4_HINTS)}
+      </div>
+
+      <div class="ggb-panel">
+        <h3>📱 iPad 2 · GeoGebra-Datei öffnen</h3>
+        <div class="qr-card">
+          <div class="qr-box">${makeQrSvg(GGB_URL, 120)}</div>
+          <div class="qr-info">
+            <div><b>QR-Code scannen</b> oder Link öffnen:</div>
+            <a href="${GGB_URL}" target="_blank" rel="noopener">${GGB_URL}</a>
+          </div>
+        </div>
+
+        <div class="treasure-lock">
+          <label for="r4Coord">💰 Koordinaten des Schatzpunkts P* eingeben:</label>
+          <p style="margin:0 0 0.5rem;font-size:0.85rem;color:var(--ink-soft)">Lies die Koordinaten von <b>P*</b> in GeoGebra ab und gib sie hier ein, um den Schatz zu heben.</p>
+          <div class="row" style="margin:0">
+            <input type="text" id="r4Coord" autocomplete="off" value="${c.coordInput.replace(/"/g,'&quot;')}" placeholder="z.B. (2|5)" style="min-width:130px;flex:1">
+            <button class="btn" id="r4Chk">Schatz heben!</button>
+          </div>
+          <div class="msg ${c.msg?'show '+c.msgCls:''}" id="r4Msg">${c.msg||''}</div>
+        </div>
       </div>
     </div>
   </div>`;
-  $('#undo').addEventListener('click',undo);
-  $('#reset').addEventListener('click',()=>{ if(!S.cons.done){ S.cons = consInit(); refreshCons(); } });
-  refreshCons();
-}
 
-function refreshCons(){
-  const c = S.cons;
-  if(!$('#svgBox')) return;
-  $('#stepsBox').innerHTML = stepsHtml();
-  $('#svgBox').innerHTML = consSvg();
-  const m = $('#consMsg');
-  if(c.msg){ m.className = 'msg show '+c.msgCls; m.textContent = c.msg; } else { m.className='msg'; m.textContent=''; }
-  $('#measureBox').innerHTML = c.step>=5 ? measureHtml() : '';
-  const qb = $('#quizBox');
-  if(c.step>=5 && !c.done){
-    qb.innerHTML = `<div style="margin-top:0.8rem"><b>${CQ.q}</b><div class="opts">${CQ.order.map((o,i)=>`<label class="opt ${c.sel===i?'sel':''}" data-i="${i}"><input type="radio" name="cq" ${c.sel===i?'checked':''}><span>${o[0]}</span></label>`).join('')}</div><button class="btn" id="cqchk">Prüfen</button></div>`;
-    qb.querySelectorAll('.opt').forEach(el=>el.addEventListener('click',()=>{ c.sel=parseInt(el.dataset.i,10); qb.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel')); el.classList.add('sel'); el.querySelector('input').checked=true; }));
-    $('#cqchk').addEventListener('click',()=>{
-      if(c.sel===null){ setMsg('bad','Wähle zuerst eine Antwort.'); refreshCons(); return; }
-      if(CQ.order[c.sel][1]){ c.done=true; setMsg('ok','Richtig! Die Spiegelachse ist die Mittelsenkrechte von [PP*]. Der Schatz liegt bei P*! 💰'); refreshCons(); }
-      else { setMsg('bad','Das passt nicht zu den Messwerten. Schau dir Abstände und Winkel noch einmal an.'); refreshCons(); }
+  bindHints(main, 'r4', R4_HINTS);
+
+  main.querySelectorAll('#r4Steps li').forEach(li=>{
+    li.addEventListener('click',()=>{
+      const idx = parseInt(li.dataset.i, 10);
+      c.checked[idx] = !c.checked[idx];
+      room4();
     });
-  } else if(c.done){
-    qb.innerHTML = `<div class="row" style="margin-top:0.8rem"><button class="btn" id="dig">Schatz ausgraben! 💰</button></div>`;
-    $('#dig').addEventListener('click',win);
-  } else qb.innerHTML = '';
-  const hb = $('#hintBox');
-  const idx = Math.min(c.step,5);
-  hb.innerHTML = c.done ? '' : hintHtml('c'+idx, CHINTS[idx]);
-  if(!c.done) bindHints(hb,'c'+idx,CHINTS[idx],()=>{ $('#svgBox').innerHTML = consSvg(); bindSvg(); });
-  bindSvg();
-}
-
-function svgPoint(e){
-  const svg = $('#cons'); const r = svg.getBoundingClientRect();
-  return {x:(e.clientX-r.left)*VBW/r.width, y:(e.clientY-r.top)*VBH/r.height};
-}
-function bindSvg(){
-  const svg = $('#cons'); if(!svg) return;
-  svg.addEventListener('click',consClick);
-  svg.addEventListener('pointermove',e=>{
-    const c=S.cons; if(!c.tmpCenter) return;
-    c.mouse = svgPoint(e); $('#svgBox').innerHTML = consSvg(); bindSvg();
   });
-}
 
-function consClick(e){
-  const c = S.cons; if(c.done) return;
-  const pt = svgPoint(e); c.msg=''; c.msgCls='';
-  if(c.step===0){
-    if(distLine(pt)>28){ setMsg('bad','Klicke direkt auf die Gerade a (den Fluss).'); }
-    else{
-      const q = proj(pt);
-      if(!c.A){ snap(); c.A=q; setMsg('ok','A gesetzt. Jetzt noch B.'); }
-      else if(Math.hypot(q.x-c.A.x,q.y-c.A.y)<110){ setMsg('bad','B liegt zu nah an A. Wähle B weiter weg (mindestens etwa 3 cm).'); }
-      else { snap(); c.B=q; c.step=1; setMsg('ok','Super, A und B stehen. Jetzt kommt der Zirkel.'); }
+  const inp = $('#r4Coord');
+  inp.addEventListener('input', e => { c.coordInput = e.target.value; });
+
+  function checkTreasure(){
+    const parsed = parseCoords(inp.value);
+    if(!parsed){
+      c.msg = 'Bitte gib zwei Zahlen für die Koordinaten von P* ein, z.B. (2|5) oder 2|5.';
+      c.msgCls = 'bad';
+      room4();
+      return;
     }
-  } else if(c.step===1 || c.step===2){
-    const ctr = c.step===1?c.A:c.B, nm = c.step===1?'A':'B';
-    if(!c.tmpCenter){
-      if(near(pt,ctr,28)){ snap(); c.tmpCenter=true; c.mouse=pt; setMsg('ok',`Zirkel in ${nm} eingestochen. Jetzt auf P klicken.`); }
-      else setMsg('bad',`Der Mittelpunkt ist ${nm}. Klicke zuerst auf ${nm}.`);
+    const [px, py] = parsed;
+    const okX = Math.abs(px - TARGET_COORDS[0]) <= 0.15;
+    const okY = Math.abs(py - TARGET_COORDS[1]) <= 0.15;
+    if(okX && okY){
+      win();
     } else {
-      if(near(pt,P,28)){ snap(); if(c.step===1) c.cA=true; else c.cB=true; c.tmpCenter=false; c.mouse=null; c.step++; setMsg('ok',`Kreis um ${nm} durch P gezeichnet.`); }
-      else setMsg('bad','Der Kreis soll durch P gehen. Klicke jetzt auf P.');
+      c.msg = `(${px}|${py}) ist noch nicht die richtige Stelle. Prüft in GeoGebra, ob ihr den zweiten Schnittpunkt der beiden Kreise um A und B gewählt habt!`;
+      c.msgCls = 'bad';
+      room4();
     }
-  } else if(c.step===3){
-    if(near(pt,PS,30)){ snap(); c.Pstar=true; c.step=4; setMsg('ok','Das ist P*! Der zweite Schnittpunkt der beiden Kreise.'); }
-    else if(near(pt,P,28)) setMsg('bad','Das ist schon P. Such den zweiten Schnittpunkt auf der anderen Seite des Flusses.');
-    else setMsg('bad','Hier schneiden sich die Kreise nicht. Such die Stelle, an der sich beide Kreise ein zweites Mal treffen.');
-  } else if(c.step===4){
-    const which = near(pt,P,28) ? 'P' : (near(pt,PS,28) ? 'S' : null);
-    if(!which) setMsg('bad','Klicke auf P oder auf P*.');
-    else if(!c.tmpSeg){ snap(); c.tmpSeg=which; setMsg('ok','Jetzt auf den anderen Punkt klicken.'); }
-    else if(c.tmpSeg===which) setMsg('bad','Das ist derselbe Punkt. Klicke auf den anderen.');
-    else { snap(); c.seg=true; c.tmpSeg=null; c.step=5; setMsg('ok','Strecke [PP*] gezeichnet. Jetzt die Kontrolle!'); }
   }
-  refreshCons();
+
+  $('#r4Chk').addEventListener('click', checkTreasure);
+  inp.addEventListener('keydown', e => { if(e.key==='Enter') checkTreasure(); });
 }
 
 /* ======================= Sieg ======================= */
@@ -725,7 +593,7 @@ function win(){
   S.won = true; clearInterval(S.timer);
   updateHud();
   main.innerHTML = `<div class="panel win"><div class="big">💰🏴‍☠️💰</div><h2>Schatz gefunden!</h2>
-    <p>Ihr habt die Insel gemeistert und den Schatz an der Stelle P* ausgegraben.</p>
+    <p>Ihr habt die Insel gemeistert und den Schatz an der Stelle P*(${TARGET_COORDS[0]}|${TARGET_COORDS[1]}) ausgegraben.</p>
     <div class="stats"><div class="stat"><b>${fmt(S.elapsed)}</b>Zeit</div><div class="stat"><b>${S.hints}</b>Tipps</div></div>
     <p><b>Das habt ihr gelernt:</b></p>
     <ul class="learned">
