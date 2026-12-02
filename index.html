@@ -21,7 +21,7 @@
   .wrap{max-width:920px;margin:0 auto;padding:0 1rem;}
   header{padding:1.4rem 1rem 0.6rem;text-align:center;color:#F4E6C0;}
   header h1{font-family:'Pirata One',serif;font-weight:400;font-size:clamp(2.1rem,6vw,3.2rem);margin:0;letter-spacing:0.02em;text-shadow:0 3px 0 rgba(0,0,0,0.35);}
-  header p{margin:0.2rem auto 0.8rem;max-width:600px;opacity:0.9;font-size:0.95rem;}
+  header p{margin:0.2rem auto 0.8rem;max-width:620px;opacity:0.9;font-size:0.95rem;}
   .hud{display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:0.8rem;}
   .chip{background:rgba(0,0,0,0.28);border:1px solid rgba(244,230,192,0.35);border-radius:20px;padding:0.3rem 0.85rem;font-weight:700;font-size:0.9rem;color:#F4E6C0;}
   .chip b{color:#FFD76A;}
@@ -36,9 +36,9 @@
   .panel h2{font-family:'Pirata One',serif;font-weight:400;font-size:1.9rem;margin:0.1rem 0 0.5rem;}
   .story{font-style:italic;color:var(--ink-soft);border-left:4px solid var(--gold);padding-left:0.8rem;margin:0 0 1rem;}
   .task{font-size:1.05rem;margin:0 0 1rem;}
-  .row{display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;margin:0.4rem 0;}
-  input[type=text]{font-family:inherit;font-size:1.1rem;padding:0.55rem 0.8rem;border:2px solid var(--line);border-radius:8px;background:#FFFBEF;color:var(--ink);min-width:200px;}
-  input[type=text]:focus{outline:3px solid var(--sea-l);}
+  .row{display:flex;gap:0.6rem;flex-wrap:wrap;align-items:center;margin:0.5rem 0;}
+  input[type=text],input[type=url]{font-family:inherit;font-size:1.05rem;padding:0.55rem 0.8rem;border:2px solid var(--line);border-radius:8px;background:#FFFBEF;color:var(--ink);min-width:190px;}
+  input[type=text]:focus,input[type=url]:focus{outline:3px solid var(--sea-l);}
   button.btn{font-family:inherit;font-weight:800;background:var(--red);color:#fff;border:none;border-radius:8px;padding:0.6rem 1.1rem;font-size:0.98rem;cursor:pointer;}
   button.btn:hover{background:#8F1D17;}
   button.btn:disabled{opacity:0.5;cursor:not-allowed;}
@@ -57,8 +57,7 @@
   .hint.t3{border-left-color:var(--red);}
   .hint b{display:block;font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-soft);}
 
-  .mirrorbox{background:#2B2216;border-radius:12px;padding:1.2rem;text-align:center;margin:0.5rem 0 1rem;border:4px solid #5B4527;}
-  .mirrorbox{display:flex;align-items:center;justify-content:center;gap:clamp(0.4rem,2vw,1.2rem);flex-wrap:nowrap;}
+  .mirrorbox{background:#2B2216;border-radius:12px;padding:1.2rem;text-align:center;margin:0.5rem 0 1rem;border:4px solid #5B4527;display:flex;align-items:center;justify-content:center;gap:clamp(0.4rem,2vw,1.2rem);flex-wrap:nowrap;}
   .mirrorbox .axis{align-self:stretch;min-height:4rem;border-left:4px dashed #FFD76A;opacity:0.9;}
   .mirrorbox .ghostword{color:rgba(255,215,106,0.25);text-shadow:none;}
   .mirror{display:inline-block;font-weight:900;font-size:clamp(1.5rem,6.2vw,3rem);letter-spacing:0.08em;color:#FFD76A;text-shadow:0 0 14px rgba(255,215,106,0.55);}
@@ -69,6 +68,19 @@
   .opt.sel{border-color:var(--sea);background:#E2F3F5;}
   .opt input{margin-top:0.3rem;}
   .qcount{font-weight:800;color:var(--sea);margin-bottom:0.2rem;}
+
+  .r3grid{display:grid;grid-template-columns:1fr;gap:1rem;align-items:start;}
+  @media(min-width:800px){.r3grid{grid-template-columns:1.35fr 0.85fr;}}
+
+  .ggb-card{background:#FFF8E1;border:2px solid var(--gold);border-radius:12px;padding:0.9rem;}
+  .ggb-card h3{margin:0 0 0.35rem;font-size:1.05rem;color:var(--ink);}
+  .ggb-card p{margin:0 0 0.6rem;font-size:0.88rem;color:var(--ink-soft);}
+  .qr-wrap{display:flex;gap:0.8rem;align-items:center;background:#FFFBEF;border:1.5px solid var(--line);border-radius:10px;padding:0.65rem;}
+  .qr-box{background:#fff;padding:6px;border-radius:8px;border:1px solid #d6c496;flex:0 0 auto;}
+  .qr-meta{font-size:0.82rem;min-width:0;word-break:break-all;}
+  .qr-meta a{color:var(--sea);font-weight:700;}
+  .coord-box{background:#FFFBEF;border:2px solid var(--line);border-radius:10px;padding:0.8rem;margin-top:0.75rem;}
+  .coord-box label{display:block;font-weight:800;font-size:0.95rem;margin-bottom:0.35rem;}
 
   svg.map{width:100%;height:auto;display:block;border-radius:10px;border:3px solid var(--paper-d);background:#FFFBEF;touch-action:manipulation;}
   svg.map text{font-family:'Nunito',sans-serif;}
@@ -82,7 +94,6 @@
   ol.steps li .n{font-weight:800;color:var(--ink-soft);min-width:1.2rem;}
   ol.steps li.cur{border-color:var(--red);background:#FFF1DE;}
   ol.steps li.done{border-color:#8DC98F;background:#E7F4E5;color:#2B5E2E;}
-  ol.steps li.done .n::after{content:"";}
   .measure{background:#FFF8E1;border:2px solid var(--gold);border-radius:10px;padding:0.6rem 0.9rem;margin-top:0.8rem;font-size:0.93rem;}
   .measure b{color:var(--red);}
   .locked-box{text-align:center;padding:1.5rem 0.5rem;}
@@ -118,7 +129,11 @@ const main = $('#main');
 
 const S = {
   room:1, keys:[false,false,false], hints:0, hintShown:{}, start:Date.now(), elapsed:0, timer:null, won:false,
-  r1:{solved:false}, r2:{idx:0, solved:false, sel:null}, r3:{idx:0, solved:false, ghost:null},
+  ggbUrl:'https://www.geogebra.org/classic',
+  ggbEditOpen:false,
+  r1:{solved:false},
+  r2:{idx:0, solved:false, sel:null},
+  r3:{idx:0, solved:false, ghost:null, found:false, coordInput:''},
   cons:null
 };
 
@@ -159,8 +174,109 @@ function bindHints(root,key,hints,onChange){
   });
 }
 function showMsg(el,cls,text){ el.className='msg show '+cls; el.textContent=text; if(cls==='bad'){ void el.offsetWidth; } }
-
 function giveKey(i){ S.keys[i]=true; updateHud(); }
+
+/* ---------- Einfacher QR-Code als SVG (Version 2 / 25x25, Mode Byte) ---------- */
+function makeQrSvg(text, size=112){
+  const payload = String(text || 'https://www.geogebra.org/classic').slice(0, 32);
+  const bytes = Array.from(new TextEncoder().encode(payload));
+  // 25x25 Matrix initialisieren
+  const N = 25;
+  const grid = Array.from({length:N}, ()=>Array(N).fill(null));
+  const reserved = Array.from({length:N}, ()=>Array(N).fill(false));
+
+  function drawFinder(r0, c0){
+    for(let r=-1;r<=7;r++){
+      for(let c=-1;c<=7;c++){
+        const rr=r0+r, cc=c0+c;
+        if(rr<0||rr>=N||cc<0||cc>=N) continue;
+        const inBox = r>=0&&r<=6&&c>=0&&c<=6;
+        const border = r===0||r===6||c===0||c===6;
+        const center = r>=2&&r<=4&&c>=2&&c<=4;
+        grid[rr][cc] = inBox && (border || center);
+        reserved[rr][cc] = true;
+      }
+    }
+  }
+  drawFinder(0,0);
+  drawFinder(0,N-7);
+  drawFinder(N-7,0);
+
+  // Timing patterns
+  for(let i=8;i<N-8;i++){
+    grid[6][i] = (i%2===0); reserved[6][i] = true;
+    grid[i][6] = (i%2===0); reserved[i][6] = true;
+  }
+  // Alignment pattern bei (18,18)
+  for(let r=-2;r<=2;r++){
+    for(let c=-2;c<=2;c++){
+      const rr=18+r, cc=18+c;
+      const v = Math.max(Math.abs(r),Math.abs(c))!==1;
+      grid[rr][cc] = v; reserved[rr][cc] = true;
+    }
+  }
+  // Dark module
+  grid[17][8] = true; reserved[17][8] = true;
+
+  // Format-Bits reservieren
+  for(let i=0;i<9;i++){
+    if(i<N){ reserved[8][i]=true; reserved[i][8]=true; }
+  }
+  for(let i=0;i<8;i++){
+    reserved[8][N-1-i]=true;
+    reserved[N-1-i][8]=true;
+  }
+
+  // Datenbits (Byte-Modus + Terminator + Auffüllung)
+  const bits = [];
+  const pushBits = (val, len) => { for(let i=len-1;i>=0;i--) bits.push((val>>i)&1); };
+  pushBits(0b0100, 4);
+  pushBits(bytes.length, 8);
+  bytes.forEach(b=>pushBits(b, 8));
+  pushBits(0, 4);
+  while(bits.length % 8 !== 0) bits.push(0);
+  const pads = [0xEC, 0x11];
+  let pi = 0;
+  while(bits.length < 272){
+    pushBits(pads[pi%2], 8);
+    pi++;
+  }
+
+  // Zickzack-Platzierung von unten rechts nach oben links
+  let bitIdx = 0;
+  let dir = -1;
+  for(let col=N-1; col>=1; col-=2){
+    if(col===6) col=5;
+    for(let count=0; count<N; count++){
+      const row = dir===-1 ? (N-1-count) : count;
+      for(let dc=0; dc<2; dc++){
+        const c = col - dc;
+        if(reserved[row][c]) continue;
+        const rawBit = bits[bitIdx % bits.length] ^ ((row + c) % 2 === 0 ? 1 : 0);
+        grid[row][c] = Boolean(rawBit);
+        bitIdx++;
+      }
+    }
+    dir *= -1;
+  }
+
+  // Einfaches Format-Muster (Maske 0, Level L)
+  const fmtBits = [1,1,1,0,1,1,1,1,1,0,0,0,1,0,0];
+  const hCoords = [[8,0],[8,1],[8,2],[8,3],[8,4],[8,5],[8,7],[8,8],[7,8],[5,8],[4,8],[3,8],[2,8],[1,8],[0,8]];
+  const vCoords = [[24,8],[23,8],[22,8],[21,8],[20,8],[19,8],[18,8],[8,17],[8,18],[8,19],[8,20],[8,21],[8,22],[8,23],[8,24]];
+  fmtBits.forEach((b,i)=>{
+    const [hr,hc]=hCoords[i]; grid[hr][hc]=Boolean(b);
+    const [vr,vc]=vCoords[i]; grid[vr][vc]=Boolean(b);
+  });
+
+  let rects = '';
+  for(let r=0;r<N;r++){
+    for(let c=0;c<N;c++){
+      if(grid[r][c]) rects += `<rect x="${c}" y="${r}" width="1" height="1" fill="#1E1810"/>`;
+    }
+  }
+  return `<svg width="${size}" height="${size}" viewBox="-1 -1 ${N+2} ${N+2}" shape-rendering="crispEdges" role="img" aria-label="QR-Code für GeoGebra"><rect x="-1" y="-1" width="${N+2}" height="${N+2}" fill="#FFFFFF"/>${rects}</svg>`;
+}
 
 /* ======================= RAUM 1: Spiegelschrift ======================= */
 const R1_HINTS = [
@@ -208,7 +324,7 @@ const R2 = [
   { q:'Ein Punkt Q liegt direkt auf der Spiegelachse. Wo liegt sein Bildpunkt Q*?',
     opts:[['Auf der anderen Seite im gleichen Abstand.',false],['Im Abstand 1 cm von Q.',false],['Genau an derselben Stelle: Q* = Q.',true],['Das lässt sich nicht sagen.',false]],
     hints:['Wie weit ist Q von der Achse entfernt?','Wenn der Abstand 0 ist, bewegt sich der Punkt beim Spiegeln nicht.','Punkte auf der Achse sind Fixpunkte.'],
-    expl:'Punkte auf der Spiegelachse sind Fixpunkte: Q* = Q.' }
+    expl:'Punkte auf der Achse sind Fixpunkte: Q* = Q.' }
 ];
 function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
 R2.forEach(q => q.order = shuffle(q.opts));
@@ -253,16 +369,28 @@ function room2(){
   });
 }
 
-/* ======================= RAUM 3: Gitter-Insel ======================= */
+/* ======================= RAUM 3: Gitter-Insel + GeoGebra-Partner ======================= */
 const GT = [
-  { axis:{type:'v',x:5}, P:[2,6], ans:[8,6], story:'Die erste Brücke liegt an der senkrechten Achse x = 5.',
-    hints:['Zähle, wie viele Kästchen P von der Achse entfernt ist.','P ist 3 Kästchen links von der Achse. Das Bild ist 3 Kästchen rechts – auf gleicher Höhe.','Das Bild hat dieselbe y-Koordinate wie P, nur auf der anderen Seite der Achse.'] },
-  { axis:{type:'h',y:3}, P:[7,5], ans:[7,1], story:'Die zweite Brücke liegt an der waagrechten Achse y = 3.',
-    hints:['Jetzt wird nach oben und unten gespiegelt. Wie weit ist P von der Achse entfernt?','P liegt 2 Kästchen über der Achse. Das Bild liegt 2 Kästchen darunter.','Die x-Koordinate bleibt gleich, die y-Koordinate wird 3 − 2 = 1.'] },
-  { axis:{type:'d'}, P:[2,7], ans:[7,2], story:'Die dritte Brücke ist ein schräger Balken durch (0|0) und (8|8).',
-    hints:['Die Verbindung von P zum Bildpunkt steht senkrecht auf der Achse – hier also quer über die Kästchen-Diagonalen.','Geh von P(2|7) immer einen Schritt nach rechts und einen nach unten, bis du die Achse erreichst. Dann gehst du genauso weit weiter.','Wer es schnell mag: Bei der Spiegelung an dieser Achse werden x- und y-Koordinate vertauscht.'] }
+  { axis:{type:'v',x:5,label:'x = 5'}, P:[2,6], ans:[8,6],
+    story:'Die erste Brücke liegt an der senkrechten Achse x = 5.',
+    hints:['Zähle, wie viele Kästchen P von der Achse entfernt ist.','P ist 3 Kästchen links von der Achse. Das Bild ist 3 Kästchen rechts – auf gleicher Höhe.','Das Bild hat dieselbe y-Koordinate wie P, nur auf der anderen Seite der Achse: P*(8|6).'] },
+  { axis:{type:'h',y:3,label:'y = 3'}, P:[7,5], ans:[7,1],
+    story:'Die zweite Brücke liegt an der waagrechten Achse y = 3.',
+    hints:['Jetzt wird nach oben und unten gespiegelt. Wie weit ist P von der Achse entfernt?','P liegt 2 Kästchen über der Achse. Das Bild liegt 2 Kästchen darunter.','Die x-Koordinate bleibt gleich, die y-Koordinate wird 3 − 2 = 1: P*(7|1).'] },
+  { axis:{type:'d',label:'y = x'}, P:[2,7], ans:[7,2],
+    story:'Die dritte Brücke ist ein schräger Balken durch (0|0) und (8|8).',
+    hints:['Die Verbindung von P zum Bildpunkt steht senkrecht auf der Achse – hier also quer über die Kästchen-Diagonalen.','Geh von P(2|7) immer einen Schritt nach rechts und einen nach unten, bis du die Achse erreichst. Dann gehst du genauso weit weiter.','Wer es schnell mag: Bei der Spiegelung an dieser Achse werden x- und y-Koordinate vertauscht: P*(7|2).'] }
 ];
 const gX = x => 40+x*40, gY = y => 340-y*40;
+
+function parseCoords(raw){
+  const cleaned = raw.replace(/[()\[\]]/g,'').trim();
+  const parts = cleaned.split(/[|;,/]+/).map(s=>s.trim()).filter(Boolean);
+  if(parts.length!==2) return null;
+  const x = Number(parts[0].replace(',','.')), y = Number(parts[1].replace(',','.'));
+  if(!Number.isFinite(x) || !Number.isFinite(y)) return null;
+  return [x,y];
+}
 
 function gridSvg(t){
   let s = `<svg class="map" id="gridsvg" viewBox="0 0 480 380" role="img" aria-label="Koordinatengitter">`;
@@ -281,12 +409,38 @@ function gridSvg(t){
   return s;
 }
 
+function ggbCardHtml(t){
+  return `<div class="ggb-card">
+    <h3>📱 Partner-Check in GeoGebra</h3>
+    <p>Partner A spiegelt <b>P(${t.P[0]}|${t.P[1]})</b> an <b>${t.axis.label}</b> in GeoGebra (<i>Werkzeug „Spiegelung an Gerade“</i>: erst Punkt, dann Achse antippen) und nennt die Koordinaten. Partner B trägt sie rechts ein.</p>
+    <div class="qr-wrap">
+      <div class="qr-box" id="qrBox">${makeQrSvg(S.ggbUrl, 108)}</div>
+      <div class="qr-meta">
+        <div><b>GeoGebra-Link:</b></div>
+        <a href="${S.ggbUrl.replace(/"/g,'&quot;')}" target="_blank" rel="noopener">${S.ggbUrl}</a>
+        <div style="margin-top:0.4rem"><button class="ghost" id="toggleGgb" style="padding:0.25rem 0.55rem;font-size:0.78rem">QR-Link anpassen</button></div>
+      </div>
+    </div>
+    ${S.ggbEditOpen ? `<div class="row" style="margin-top:0.5rem">
+      <input type="url" id="ggbUrlInput" value="${S.ggbUrl.replace(/"/g,'&quot;')}" placeholder="https://www.geogebra.org/m/..." style="min-width:140px;flex:1;font-size:0.9rem;padding:0.4rem 0.6rem">
+      <button class="btn" id="saveGgbUrl" style="padding:0.4rem 0.75rem;font-size:0.85rem">Übernehmen</button>
+    </div>` : ''}
+    <div class="coord-box">
+      <label for="coordAns">Koordinaten des Spiegelpunkts P*:</label>
+      <div class="row" style="margin:0.2rem 0 0">
+        <input type="text" id="coordAns" autocomplete="off" value="${S.r3.coordInput.replace(/"/g,'&quot;')}" placeholder="z. B. (8|6)" style="min-width:130px;flex:1">
+        <button class="btn" id="coordChk">Prüfen</button>
+      </div>
+    </div>
+  </div>`;
+}
+
 function room3(){
   const st = S.r3;
   if(st.solved){
     main.innerHTML = `<div class="panel"><div class="kicker">Raum 3 · Die Gitter-Insel</div><h2>Drei Brücken</h2>
-      <div class="msg show ok">Alle drei Bildpunkte gefunden! Schlüssel 3 gesichert. 🗝️</div>
-      <p>Merke: Spiegelpunkte haben von der Achse immer denselben Abstand wie ihre Urpunkte, nur auf der anderen Seite.</p>
+      <div class="msg show ok">Alle drei Bildpunkte und Koordinaten gefunden! Schlüssel 3 gesichert. 🗝️</div>
+      <p>Merke: Spiegelpunkte haben von der Achse immer denselben Abstand wie ihre Urpunkte, nur auf der anderen Seite – und in GeoGebra lässt sich das Ergebnis sofort kontrollieren.</p>
       <div class="row">${S.keys.every(Boolean)?`<button class="btn" id="go">Weiter zu Raum 4 →</button>`:''}</div></div>`;
     const g=$('#go'); if(g) g.addEventListener('click',()=>{S.room=4;render();});
     return;
@@ -294,13 +448,66 @@ function room3(){
   const t = GT[st.idx];
   main.innerHTML = `<div class="panel">
     <div class="kicker">Raum 3 · Die Gitter-Insel</div><h2>Drei Brücken</h2>
-    <p class="story">${t.story} Spiegle den Punkt P an der roten Achse: Klicke auf den Gitterpunkt, an dem der Bildpunkt P* liegt.</p>
+    <p class="story">${t.story} Spiegelt P an der roten Achse: Klickt den Punkt im Gitter an <b>und</b> tragt die Koordinaten von P* ein.</p>
     <div class="qcount">Brücke ${st.idx+1} von ${GT.length}</div>
-    <div id="gridbox">${gridSvg(t)}</div>
+    <div class="r3grid">
+      <div id="gridbox">${gridSvg(t)}</div>
+      <div id="ggbArea">${ggbCardHtml(t)}</div>
+    </div>
     ${hintHtml('r3_'+st.idx,t.hints)}<div class="msg" id="msg"></div></div>`;
+
   bindHints(main,'r3_'+st.idx,t.hints);
   const msg = $('#msg'), box = $('#gridbox');
   let locked = false;
+
+  function completeBridge(){
+    if(locked) return;
+    locked = true;
+    st.found = true;
+    st.ghost = null;
+    st.coordInput = '';
+    box.innerHTML = gridSvg(t);
+    showMsg(msg,'ok',`Stark! P* liegt bei (${t.ans[0]}|${t.ans[1]}).`);
+    setTimeout(()=>{
+      st.found=false; st.idx++;
+      if(st.idx>=GT.length){ st.solved=true; giveKey(2); }
+      render();
+    },1400);
+  }
+
+  function bindGgbControls(){
+    const tgl = $('#toggleGgb');
+    if(tgl) tgl.addEventListener('click',()=>{ S.ggbEditOpen = !S.ggbEditOpen; render(); });
+    const saveBtn = $('#saveGgbUrl');
+    if(saveBtn) saveBtn.addEventListener('click',()=>{
+      const val = ($('#ggbUrlInput')?.value || '').trim();
+      if(val) S.ggbUrl = val;
+      S.ggbEditOpen = false;
+      render();
+    });
+    const inp = $('#coordAns'), cbtn = $('#coordChk');
+    if(inp) inp.addEventListener('input', e => { st.coordInput = e.target.value; });
+    function checkCoord(){
+      if(locked || !inp) return;
+      const parsed = parseCoords(inp.value);
+      if(!parsed){
+        showMsg(msg,'bad','Bitte gib zwei Zahlen für x und y ein, z. B. (8|6) oder 8|6.');
+        return;
+      }
+      const [px,py] = parsed;
+      if(px===t.ans[0] && py===t.ans[1]){
+        completeBridge();
+      } else {
+        if(px>=0 && px<=10 && py>=0 && py<=8) st.ghost = [px,py];
+        box.innerHTML = gridSvg(t);
+        showMsg(msg,'bad', (px===t.P[0] && py===t.P[1]) ? 'Das sind die Koordinaten von P selbst.' : `(${px}|${py}) stimmt noch nicht. Vergleicht Abstand und Richtung zur Achse ${t.axis.label}.`);
+      }
+    }
+    if(cbtn) cbtn.addEventListener('click', checkCoord);
+    if(inp) inp.addEventListener('keydown', e => { if(e.key==='Enter') checkCoord(); });
+  }
+  bindGgbControls();
+
   box.addEventListener('click',e=>{
     if(locked) return;
     const svg = $('#gridsvg'); const r = svg.getBoundingClientRect();
@@ -308,14 +515,9 @@ function room3(){
     const x = Math.round((sx-40)/40), y = Math.round((340-sy)/40);
     if(x<0||x>10||y<0||y>8) return;
     if(x===t.ans[0] && y===t.ans[1]){
-      locked = true; st.found = true; st.ghost = null;
-      box.innerHTML = gridSvg(t);
-      showMsg(msg,'ok',`Richtig! P* liegt bei (${x}|${y}).`);
-      setTimeout(()=>{
-        st.found=false; st.idx++;
-        if(st.idx>=GT.length){ st.solved=true; giveKey(2); }
-        render();
-      },1400);
+      st.coordInput = `(${x}|${y})`;
+      const inp = $('#coordAns'); if(inp) inp.value = st.coordInput;
+      completeBridge();
     } else {
       st.ghost = [x,y];
       box.innerHTML = gridSvg(t);
@@ -377,26 +579,22 @@ function consSvg(){
   s += `<line x1="${L.x}" y1="${L.y}" x2="${R.x}" y2="${R.y}" stroke="#2B2216" stroke-width="2.5"/>`;
   const lab = onLine(40); s += `<text x="${lab.x-6}" y="${lab.y+36}" font-size="22" font-weight="800" fill="#2B2216">a</text>`;
   s += `<text x="20" y="${VBH-14}" font-size="13" fill="#6B5434">1 cm = 40 Einheiten</text>`;
-  // Kreise
   if(c.cA && c.A){ s += `<circle cx="${c.A.x}" cy="${c.A.y}" r="${Math.hypot(P.x-c.A.x,P.y-c.A.y)}" fill="none" stroke="#1F6F78" stroke-width="2.4"/>`; }
   if(c.cB && c.B){ s += `<circle cx="${c.B.x}" cy="${c.B.y}" r="${Math.hypot(P.x-c.B.x,P.y-c.B.y)}" fill="none" stroke="#7B3FA0" stroke-width="2.4"/>`; }
   if(c.tmpCenter && c.mouse){
     const ctr = c.step===1 ? c.A : c.B;
     if(ctr) s += `<circle cx="${ctr.x}" cy="${ctr.y}" r="${Math.hypot(c.mouse.x-ctr.x,c.mouse.y-ctr.y)}" fill="none" stroke="#999" stroke-width="1.6" stroke-dasharray="5 4"/>`;
   }
-  // Strecke
   if(c.seg){ s += `<line x1="${P.x}" y1="${P.y}" x2="${PS.x}" y2="${PS.y}" stroke="#B3261E" stroke-width="3"/>`;
     const M = {x:(P.x+PS.x)/2, y:(P.y+PS.y)/2};
     const u = {x:(PS.x-P.x)/Math.hypot(PS.x-P.x,PS.y-P.y), y:(PS.y-P.y)/Math.hypot(PS.x-P.x,PS.y-P.y)};
     const k=14; s += `<polyline points="${M.x+D.x*k},${M.y+D.y*k} ${M.x+D.x*k+u.x*k},${M.y+D.y*k+u.y*k} ${M.x+u.x*k},${M.y+u.y*k}" fill="none" stroke="#B3261E" stroke-width="2"/>`;
     s += `<circle cx="${M.x}" cy="${M.y}" r="3.5" fill="#B3261E"/>`; }
-  // Punkte
   s += `<text x="${P.x-34}" y="${P.y-12}" font-size="34">🌴</text>` + dot(P,'P','#123E45',10,-10);
   if(c.A) s += dot(c.A,'A','#2B2216',-22,-12);
   if(c.B) s += dot(c.B,'B','#2B2216',-22,-12);
   if(c.Pstar) s += dot(PS,'P*','#B3261E',10,22);
   if(c.done) s += `<text x="${PS.x-18}" y="${PS.y-16}" font-size="38">💰</text>`;
-  // Hinweis-Ringe (Tipp 3)
   if(h3 && !c.done){
     if(c.step===0){ s += pulseRing(onLine(110),18)+pulseRing(onLine(560),18); }
     if(c.step===1){ s += c.tmpCenter ? pulseRing(P,18) : pulseRing(c.A,18); }
@@ -455,7 +653,6 @@ function refreshCons(){
   const m = $('#consMsg');
   if(c.msg){ m.className = 'msg show '+c.msgCls; m.textContent = c.msg; } else { m.className='msg'; m.textContent=''; }
   $('#measureBox').innerHTML = c.step>=5 ? measureHtml() : '';
-  // Quiz
   const qb = $('#quizBox');
   if(c.step>=5 && !c.done){
     qb.innerHTML = `<div style="margin-top:0.8rem"><b>${CQ.q}</b><div class="opts">${CQ.order.map((o,i)=>`<label class="opt ${c.sel===i?'sel':''}" data-i="${i}"><input type="radio" name="cq" ${c.sel===i?'checked':''}><span>${o[0]}</span></label>`).join('')}</div><button class="btn" id="cqchk">Prüfen</button></div>`;
@@ -469,7 +666,6 @@ function refreshCons(){
     qb.innerHTML = `<div class="row" style="margin-top:0.8rem"><button class="btn" id="dig">Schatz ausgraben! 💰</button></div>`;
     $('#dig').addEventListener('click',win);
   } else qb.innerHTML = '';
-  // Tipps
   const hb = $('#hintBox');
   const idx = Math.min(c.step,5);
   hb.innerHTML = c.done ? '' : hintHtml('c'+idx, CHINTS[idx]);
