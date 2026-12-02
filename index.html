@@ -58,7 +58,10 @@
   .hint b{display:block;font-size:0.72rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--ink-soft);}
 
   .mirrorbox{background:#2B2216;border-radius:12px;padding:1.2rem;text-align:center;margin:0.5rem 0 1rem;border:4px solid #5B4527;}
-  .mirror{display:inline-block;transform:scaleX(-1);font-weight:900;font-size:clamp(2.4rem,9vw,4rem);letter-spacing:0.12em;color:#FFD76A;text-shadow:0 0 14px rgba(255,215,106,0.55);}
+  .mirrorbox{display:flex;align-items:center;justify-content:center;gap:clamp(0.4rem,2vw,1.2rem);flex-wrap:nowrap;}
+  .mirrorbox .axis{align-self:stretch;min-height:4rem;border-left:4px dashed #FFD76A;opacity:0.9;}
+  .mirrorbox .ghostword{color:rgba(255,215,106,0.25);text-shadow:none;}
+  .mirror{display:inline-block;font-weight:900;font-size:clamp(1.5rem,6.2vw,3rem);letter-spacing:0.08em;color:#FFD76A;text-shadow:0 0 14px rgba(255,215,106,0.55);}
 
   .opts{display:flex;flex-direction:column;gap:0.5rem;margin:0.5rem 0;}
   .opt{display:flex;gap:0.6rem;align-items:flex-start;padding:0.65rem 0.8rem;border:2px solid var(--line);border-radius:10px;background:#FFFBEF;cursor:pointer;font-size:0.97rem;}
@@ -161,8 +164,8 @@ function giveKey(i){ S.keys[i]=true; updateHud(); }
 
 /* ======================= RAUM 1: Spiegelschrift ======================= */
 const R1_HINTS = [
-  'Die Schrift ist an einer senkrechten Achse gespiegelt – wie das Bild in einem Spiegel.',
-  'Lies das Wort von rechts nach links und spiegle jeden Buchstaben im Kopf zurück. Ein kleiner Taschenspiegel am Bildschirmrand hilft auch.',
+  'Lekriz kennt kein Mensch – wichtig ist die gestrichelte Linie daneben. Sie ist eine Spiegelachse. Wie sieht das Wort auf der anderen Seite aus?',
+  'Beim Spiegeln an einer senkrechten Achse landet das, was der Achse am nächsten ist, auch im Bild direkt an der Achse. Das letzte Zeichen von LEKRIZ steht also im Spiegelbild ganz vorne. Lies das Wort rückwärts.',
   'Das gesuchte Wort ist ein Werkzeug zum Zeichnen von Kreisen. Es hat sechs Buchstaben und beginnt mit Z.'
 ];
 function room1(){
@@ -170,20 +173,22 @@ function room1(){
   main.innerHTML = `<div class="panel">
     <div class="kicker">Raum 1 · Der Höhleneingang</div>
     <h2>Die Spiegelschrift</h2>
-    <p class="story">Die Tür zur Piratenhöhle trägt eine Inschrift. Rotbart hat sie in Spiegelschrift geschrieben, damit nur echte Spiegel-Profis hineinkommen.</p>
-    <div class="mirrorbox"><div class="mirror">ZIRKEL</div></div>
-    <p class="task">Entziffere das Losungswort und gib es ein.</p>
-    ${st.solved ? `<div class="msg show ok">Die Tür schwingt auf! Schlüssel 1 gesichert. 🗝️ Das Wort lautet ZIRKEL – und genau den braucht ihr gleich für die Konstruktion.</div>
+    <p class="story">An der Tür zur Piratenhöhle steht „LEKRIZ“ – Rotbarts Lieblingssüßigkeit, die er in rauen Mengen gebunkert hat (was genau das ist, weiß bis heute niemand). Daneben hat er eine gestrichelte Spiegelachse eingeritzt. Die Tür öffnet sich nur, wenn man das Spiegelbild des Wortes kennt.</p>
+    <div class="mirrorbox"><div class="mirror">LEKRIZ</div><div class="axis"></div><div class="mirror ghostword">??????</div></div>
+    <p class="task">Spiegle das Wort an der Achse und nenne das Losungswort, das auf der rechten Seite stehen würde.</p>
+    ${st.solved ? `<div class="msg show ok">Die Tür schwingt auf! Schlüssel 1 gesichert. 🗝️ Das Spiegelbild von LEKRIZ ist ZIRKEL – und genau den braucht ihr gleich für die Konstruktion.</div>
       <div class="row"><button class="btn" id="go">Weiter zu Raum 2 →</button></div>`
-    : `<div class="row"><input type="text" id="ans" autocomplete="off" placeholder="Losungswort …"><button class="btn" id="chk">Prüfen</button></div>
+    : `<div class="row"><input type="text" id="ans" autocomplete="off" placeholder="Spiegelbild …"><button class="btn" id="chk">Prüfen</button></div>
       ${hintHtml('r1',R1_HINTS)}<div class="msg" id="msg"></div>`}
   </div>`;
   if(st.solved){ $('#go').addEventListener('click',()=>{S.room=2;render();}); return; }
   bindHints(main,'r1',R1_HINTS);
   const input = $('#ans'), msg=$('#msg');
   function go(){
-    if(input.value.trim().toUpperCase()==='ZIRKEL'){ st.solved=true; giveKey(0); render(); }
-    else showMsg(msg,'bad','Die Tür bleibt zu. Lies die Buchstaben noch einmal genau.');
+    const v = input.value.trim().toUpperCase();
+    if(v==='ZIRKEL'){ st.solved=true; giveKey(0); render(); }
+    else if(v==='LEKRIZ') showMsg(msg,'bad','Lekriz ist nur Rotbarts Lieblingssüßigkeit. Die Tür will das Spiegelbild des Wortes.');
+    else showMsg(msg,'bad','Die Tür bleibt zu. Spiegle das Wort an der gestrichelten Achse noch einmal genau.');
   }
   $('#chk').addEventListener('click',go);
   input.addEventListener('keydown',e=>{ if(e.key==='Enter') go(); });
